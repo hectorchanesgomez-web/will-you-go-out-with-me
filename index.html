@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will you go out with me? 💖</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 50%, #ff8fc7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts background */
+  .heart-bg {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    bottom: -50px;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 40px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+    border: 4px solid #ffb3d9;
+  }
+
+  .emoji-top {
+    font-size: 72px;
+    animation: bounce 1.2s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  h1 {
+    color: #e75494;
+    font-size: 2rem;
+    margin: 20px 0 8px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    color: #f48fb1;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 70px;
+  }
+
+  button {
+    border: none;
+    border-radius: 50px;
+    padding: 16px 44px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #ff6fb5, #e75494);
+    color: white;
+    box-shadow: 0 8px 20px rgba(231, 84, 148, 0.45);
+  }
+  #yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 28px rgba(231, 84, 148, 0.6);
+  }
+
+  #noBtn {
+    background: #fff;
+    color: #e75494;
+    border: 3px solid #ffb3d9;
+    position: relative;
+  }
+  #noBtn.runaway {
+    position: fixed;
+    z-index: 100;
+    transition: top 0.2s ease, left 0.2s ease;
+  }
+
+  .hint {
+    margin-top: 24px;
+    color: #f8a8c8;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* Success screen */
+  #success { display: none; }
+  #success.show { display: block; animation: popIn 0.5s ease; }
+  #question.hide { display: none; }
+
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .success-emoji { font-size: 80px; animation: bounce 1s ease-in-out infinite; display: inline-block; }
+
+  .saved-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d4f7d4;
+    color: #2e8b57;
+    border: 2px solid #8fdf8f;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin: 18px 0 6px;
+    animation: popIn 0.6s ease 0.3s both;
+  }
+
+  .date-card {
+    background: #fff0f7;
+    border: 2px dashed #ff8fc7;
+    border-radius: 24px;
+    padding: 18px 20px;
+    margin-top: 18px;
+    color: #d6447f;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .pookie {
+    margin-top: 22px;
+    color: #e75494;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  /* Confetti hearts on yes */
+  .confetti {
+    position: fixed;
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 200;
+    animation: confettiFall 3s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    .card { padding: 40px 24px; }
+    button { padding: 14px 36px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Question screen -->
+  <div id="question">
+    <span class="emoji-top">🥺👉👈</span>
+    <h1>Will you go out with me?</h1>
+    <p class="subtitle">Pretty please... it would make me the happiest person in the world 💕</p>
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">Yes! 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+    <p class="hint">(Psst... the "No" button is a little shy)</p>
+  </div>
+
+  <!-- Success screen -->
+  <div id="success">
+    <span class="success-emoji">🎉💖🎉</span>
+    <h1>Yay!!! You said YES!</h1>
+    <div class="saved-badge">✅ Your answer has been saved</div>
+    <div class="date-card">
+      📅 <strong>Date status: OFFICIALLY BOOKED!</strong><br/>
+      Our date is locked in and there are no refunds, no take-backs, and absolutely no escaping now 😌💅
+    </div>
+    <p class="pookie">I can't wait to see you, pookie 🥺💘<br/>You just made my whole year! ✨</p>
+  </div>
+</div>
+
+<script>
+  // Floating hearts background
+  const heartEmojis = ['💖', '💕', '💗', '🩷', '💝', '🌸'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-bg';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (6 + Math.random() * 8) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    h.style.fontSize = (16 + Math.random() * 20) + 'px';
+    document.body.appendChild(h);
+  }
+
+  // Runaway "No" button
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  let escapes = 0;
+
+  function runAway() {
+    escapes++;
+    noBtn.classList.add('runaway');
+    const pad = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+    const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+    noBtn.style.left = (pad + Math.random() * (maxX - pad)) + 'px';
+    noBtn.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
+
+    // Yes button grows a little each time, max cap
+    const scale = Math.min(1 + escapes * 0.08, 1.8);
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const texts = ['No 🙈', 'Nope! 🏃‍♀️', 'Try again! 😝', 'Too slow! 😜', 'Nuh-uh! 🙅‍♀️', 'Catch me! 💨', 'Just say yes! 🥺'];
+    noBtn.textContent = texts[Math.min(escapes, texts.length - 1)];
+  }
+
+  noBtn.addEventListener('mouseover', runAway);
+  noBtn.addEventListener('click', runAway);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); runAway(); }, { passive: false });
+
+  // Yes!
+  function sayYes() {
+    document.getElementById('question').classList.add('hide');
+    document.getElementById('success').classList.add('show');
+    noBtn.style.display = 'none';
+    document.title = 'She said YES! 💖🎉';
+
+    // Heart confetti rain
+    const confettiEmojis = ['💖', '💕', '🎉', '💗', '✨', '🌸', '💘', '🩷'];
+    let burst = 0;
+    const interval = setInterval(() => {
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        c.style.fontSize = (20 + Math.random() * 24) + 'px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }
+      if (++burst > 12) clearInterval(interval);
+    }, 250);
+  }
+</script>
+</body>
+</html>
